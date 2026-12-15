@@ -1,8 +1,8 @@
 'use strict';
-// Booking requests: nothing is booked or charged. The request is emailed to reception through FormSubmit,
-// or opened as a WhatsApp message. Prices and room types come from prices.js.
-const BOOKING_EMAIL = 'embassylodge786@gmail.com';
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + BOOKING_EMAIL;
+// Booking requests: nothing is booked or charged. Requests go to the hotel's own Google Apps Script
+// (tools/booking-apps-script.gs), which emails reception and adds a row to a Google Sheet.
+// Until FORM_ENDPOINT is filled in, "Send booking request" opens the request in WhatsApp instead.
+const FORM_ENDPOINT = ''; // paste the Apps Script web app URL ending in /exec
 const PHONE = '923028508850';
 const MAX_NIGHTS = 30;
 const MAX_ROOMS = 4;
@@ -104,6 +104,7 @@ pick.addEventListener('change', () => { refreshOptions(); update(); $('form-erro
 $('rooms').addEventListener('change', () => { refreshOptions(); update(); });
 ['checkin','nights','guests','name','note'].forEach(id => $(id).addEventListener('input', update));
 refreshOptions(); update();
+if (!FORM_ENDPOINT) { $('send').innerHTML = '<svg><use href="#i-wa"/></svg>Send request on WhatsApp'; $('send').classList.add('wa'); $('wa-send').hidden = true; }
 $('wa-send').addEventListener('click', () => track('booking_whatsapp', 'book'));
 
 // Send
@@ -122,9 +123,7 @@ $('book-form').addEventListener('submit', async event => {
   const nights = Number($('nights').value), guests = Number($('guests').value), rooms = Number($('rooms').value);
   const out = new Date($('checkin').value + 'T00:00'); out.setDate(out.getDate() + nights);
   const data = {
-    _subject: `Booking request: ${room.name}, ${niceDate($('checkin').value)}, ${nights} night${nights > 1 ? 's' : ''}`,
-    _template: 'table',
-    _captcha: 'false',
+    _honey: $('website-field').value,
     'Room type': room.name,
     'Rooms': rooms,
     'Guests': guests,
@@ -138,13 +137,14 @@ $('book-form').addEventListener('submit', async event => {
     'Note': $('note').value.trim() || '(none)',
     'Sent from': 'embassylodge.com booking page'
   };
-  if ($('email').value.trim()) data._replyto = $('email').value.trim();
+  if (!FORM_ENDPOINT) { track('booking_whatsapp', 'book-send'); window.open($('wa-send').href, '_blank', 'noopener'); return; }
 
   const btn = $('send'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
     // Give up after 20 seconds so the guest is never left on "Sending…".
     const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 20000);
-    const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+    // Sent as plain text so the browser makes a simple request that Apps Script accepts.
+    const res = await fetch(FORM_ENDPOINT, { method:'POST', body: JSON.stringify(data), signal: ctrl.signal });
     clearTimeout(timer);
     const json = await res.json().catch(() => ({}));
     if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'not sent');

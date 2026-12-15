@@ -52,12 +52,13 @@ Campaign URL example: append `?utm_source=google&utm_medium=cpc&utm_campaign=f6_
 
 ## Booking requests (`book.html`)
 
-Guests choose a room type, check-in date, nights, guests and rooms, and leave a name and phone number. Nothing is booked or charged. The request is emailed to `embassylodge786@gmail.com` through FormSubmit (free, no account), or the guest can send it on WhatsApp instead.
+Guests choose a room type, check-in date, nights, guests and rooms, and leave a name and phone number. Nothing is booked or charged.
 
-- **First use:** the very first request triggers an email from FormSubmit asking you to activate the form. Click the activation link once. Until then requests show an error and point guests to WhatsApp.
+- Requests go to the hotel's own Google Apps Script (`tools/booking-apps-script.gs`), which emails `embassylodge786@gmail.com` and adds a row to a "Requests" Google Sheet (with a Status column for reception). No third-party form service is used.
+- **Until** the web app URL is pasted into `FORM_ENDPOINT` in `book.js`, the main button sends the request on WhatsApp instead.
+- Setup: create a Google Sheet in the hotel account → Extensions → Apps Script → paste the script → Deploy → New deployment → Web app, Execute as **Me**, Who has access **Anyone** → authorise → copy the URL ending `/exec` into `FORM_ENDPOINT`. After editing the script, use Deploy → Manage deployments → edit → New version so the URL stays the same.
 - Room types, room counts, guest limits and photos: `ROOMS` in `prices.js`. Prices: the `// PRICES` block in the same file (shared with the home page).
-- Events (no personal data): `book_open` (any "Book"/"Choose your room" link), `booking_request_sent`, `booking_request_failed`, `booking_whatsapp`.
-- To change the receiving email, edit `BOOKING_EMAIL` in `book.js` (the new address must be activated again).
+- Events (no personal data): `book_open`, `booking_request_sent`, `booking_request_failed`, `booking_whatsapp`.
 
 ## Update content
 
