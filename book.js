@@ -142,7 +142,10 @@ $('book-form').addEventListener('submit', async event => {
 
   const btn = $('send'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
-    const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify(data) });
+    // Give up after 20 seconds so the guest is never left on "Sending…".
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 20000);
+    const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+    clearTimeout(timer);
     const json = await res.json().catch(() => ({}));
     if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'not sent');
     track('booking_request_sent', 'book');
@@ -151,7 +154,8 @@ $('book-form').addEventListener('submit', async event => {
     $('sent').hidden = false; $('sent').focus(); window.scrollTo({ top: 0 });
   } catch (e) {
     track('booking_request_failed', 'book');
-    showError('Sorry, your request couldn’t be sent just now. Please use “Send on WhatsApp instead” or call +92 302 8508850.');
+    console.warn('Booking request not sent:', e && e.message);
+    showError('Sorry, your request couldn’t be sent just now. Please use “Send on WhatsApp instead” below, or call +92 302 8508850.');
     btn.disabled = false; btn.textContent = 'Send booking request';
   }
 });
