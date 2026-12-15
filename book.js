@@ -100,7 +100,12 @@ function requestText() {
 }
 function updateWhatsApp() { $('wa-send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(requestText())}`; }
 
-pick.addEventListener('change', () => { refreshOptions(); update(); $('form-error').hidden = true; });
+// After a room is picked, move the guest on to dates & guests (the next thing they need to fill in).
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+pick.addEventListener('change', () => {
+  refreshOptions(); update(); $('form-error').hidden = true;
+  setTimeout(() => { $('step-dates').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }, 250);
+});
 $('rooms').addEventListener('change', () => { refreshOptions(); update(); });
 ['checkin','nights','guests','name','note'].forEach(id => $(id).addEventListener('input', update));
 refreshOptions(); update();
