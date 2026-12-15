@@ -50,16 +50,25 @@ A final live Analytics ingestion check has NOT been performed because the site i
 
 Campaign URL example: append `?utm_source=google&utm_medium=cpc&utm_campaign=f6_launch&utm_content=family` to your actual site URL. Use non-personal, letter/number/underscore/hyphen campaign labels. These standard parameters are preserved for Analytics attribution. The WhatsApp message contains `EL-WEB` as a consistent website reference. It does not carry a separate campaign code.
 
+## Booking requests (`book.html`)
+
+Guests choose a room type, check-in date, nights, guests and rooms, and leave a name and phone number. Nothing is booked or charged. The request is emailed to `embassylodge786@gmail.com` through FormSubmit (free, no account), or the guest can send it on WhatsApp instead.
+
+- **First use:** the very first request triggers an email from FormSubmit asking you to activate the form. Click the activation link once. Until then requests show an error and point guests to WhatsApp.
+- Room types, room counts, guest limits and photos: `ROOMS` in `prices.js`. Prices: the `// PRICES` block in the same file (shared with the home page).
+- Events (no personal data): `book_open` (any "Book"/"Choose your room" link), `booking_request_sent`, `booking_request_failed`, `booking_whatsapp`.
+- To change the receiving email, edit `BOOKING_EMAIL` in `book.js` (the new address must be activated again).
+
 ## Update content
 
 - Copy, prices, FAQs, contact links: `index.html`.
-- Calculator rates, WhatsApp number, gallery and Analytics ID: `app.js`.
+- Prices and room types: `prices.js`. Gallery and Analytics ID: `app.js`. Booking form: `book.js`.
 - Colours, spacing, responsive layout: `styles.css`.
 - Privacy wording: `privacy.html`.
 - Photographs: `assets/park-road/` (18 WebP images of the Park Road property, taken from the Embassy Lodge profile PDF until new photos are supplied). Earlier premises are kept for the record and not used on the site: `assets/g6/` (House 90-A, G-6/3) and `assets/house-22-f6-3/` (House 22, Street 4, F-6/3).
 - `history/g6-site/`: a copy of the G-6/3 website (HTML, CSS, JS) as it was before the move back to Park Road.
 
-Prices are set by the values at the `// PRICES` comment in `app.js` (base rate, extra guest, tax, rounding). The page fills every displayed price from them; the figures typed in `index.html` are fallbacks for visitors without JavaScript, so update those too. One guest is 10,500 × 1.2075 (15% GST, then 5% bed tax) rounded to the nearest 100 = PKR 12,700; each additional guest is 1,500 × 1.2075 rounded = PKR 1,800; multiplied by nights. The price guide asks only for guests, nights and a room preference; five or more guests, more than a week, or interconnected rooms show “Ask for a quote”. No discounts are published: the site rate is the ceiling and reception quotes better rates in the WhatsApp chat.
+Prices are set by the values at the `// PRICES` comment in `prices.js` (base rate, extra guest, tax, rounding), used by both the home page and the booking page. The figures typed in `index.html` are fallbacks for visitors without JavaScript, so update those too. One guest is 10,500 × 1.2075 (15% GST, then 5% bed tax) rounded to the nearest 100 = PKR 12,700; each additional guest (including on a mattress) is 1,500 × 1.2075 rounded = PKR 1,800; multiplied by nights. Several rooms: each room’s first guest at the base rate. No discounts are published: the site rate is the ceiling and reception can quote better rates when they call back.
 
 ## Content notes
 

@@ -97,14 +97,6 @@ $('custom-destination').addEventListener('input',updateRoute);
 document.querySelectorAll('input[name="travel"]').forEach(r=>r.addEventListener('change',updateRoute));
 $('route-link').addEventListener('click',event=>{if($('destination').value==='custom'&&!$('custom-destination').value.trim()){event.preventDefault();$('custom-destination').focus();}});
 updateRoute();
-// PRICES: change these values to update every price shown on the site.
-const BASE_RATE=10500;      // one guest, per night, before tax
-const EXTRA_GUEST=1500;     // each additional paying guest, before tax
-const TAX=1.15*1.05;        // 15% GST, then 5% bed tax = 20.75%
-const ROUND_TO=100;         // shown prices are rounded to the nearest 100
-const withTax=amount=>Math.round(amount*TAX/ROUND_TO)*ROUND_TO;
-const pkr=amount=>'PKR '+amount.toLocaleString('en-PK');
-const perNight=guests=>withTax(BASE_RATE)+withTax(EXTRA_GUEST)*(guests-1);
 document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=pkr(perNight(Number(el.dataset.price)));});
 // Things to do: count how often each folded list is opened.
 [['fold-places','places_open']].forEach(([id,name])=>$(id).addEventListener('toggle',()=>{if($(id).open)track(name,'things');}));

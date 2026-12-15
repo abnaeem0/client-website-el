@@ -10,6 +10,7 @@
 <meta property="og:description" content="37 rooms on Park Road, Islamabad, with open views, a marquee and event hall, and breakfast included. Message us on WhatsApp.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="prices.js" defer></script>
 <script src="app.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Embassy Lodge","foundingDate":"1998","telephone":"+923028508850","email":"embassylodge786@gmail.com","numberOfRooms":37,"address":{"@type":"PostalAddress","streetAddress":"Park Road, opposite Chak Shahzad Farms, next to Such TV, Chattha Bakhtawar","addressLocality":"Islamabad","addressCountry":"PK"},"checkinTime":"14:00","checkoutTime":"12:00","priceRange":"PKR 12,700+ per night, including taxes"}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,6 +25,7 @@
 <header class="header">
   <a class="brand" href="#" aria-label="Embassy Lodge home"><img class="site-logo" src="assets/logo.png" width="512" height="234" alt="Embassy Lodge"><span class="logo-tagline">Your Home in Islamabad</span></a>
   <div class="header-actions desk-only">
+    <a class="icon-link" href="book.html" data-event="book_open" data-placement="header">Book a room</a>
     <a class="icon-link" href="tel:+923028508850" data-event="call_click" data-placement="header"><svg><use href="#i-phone"/></svg>+92 302 8508850</a>
     <a class="button wa small" href="https://wa.me/923028508850?text=Hello%20Embassy%20Lodge%2C%20I%20found%20your%20website%20and%20would%20like%20to%20ask%20about%20a%20stay." target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-placement="header"><svg><use href="#i-wa"/></svg>WhatsApp us</a>
   </div>
@@ -40,8 +42,9 @@
       <p class="rate-big">From <strong data-price="1">PKR 12,700</strong> <span>/ night</span></p>
       <p class="fine">Breakfast &amp; all taxes included. Double room for two from <span data-price="2">PKR 14,500</span>.</p>
     </div>
-    <div class="hero-actions desk-only">
-      <a class="button wa" href="https://wa.me/923028508850?text=Hello%20Embassy%20Lodge%2C%20I%20found%20your%20website%20and%20would%20like%20to%20ask%20about%20a%20stay." target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-placement="hero"><svg><use href="#i-wa"/></svg>Message us on WhatsApp</a>
+    <div class="hero-actions">
+      <a class="button" href="book.html" data-event="book_open" data-placement="hero">Choose your room</a>
+      <a class="button wa desk-only" href="https://wa.me/923028508850?text=Hello%20Embassy%20Lodge%2C%20I%20found%20your%20website%20and%20would%20like%20to%20ask%20about%20a%20stay." target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-placement="hero"><svg><use href="#i-wa"/></svg>Message us on WhatsApp</a>
     </div>
   </div>
   <figure class="hero-image"><img src="assets/park-road/exterior-full.webp" width="1347" height="1910" alt="Embassy Lodge on Park Road: a five-storey sandstone building with arched windows and palm trees" fetchpriority="high"></figure>
@@ -96,14 +99,15 @@
 <section class="wrap section" id="rooms">
   <div class="section-heading"><div><p class="eyebrow">ROOMS &amp; RATES</p><h2>37 rooms, five ways to stay.</h2></div><p>Every room has its own bathroom, Wi-Fi, a TV and its own air conditioning. Tell us who is coming and we’ll suggest the right one.</p></div>
   <div class="room-grid">
-    <article class="room"><img loading="lazy" src="assets/park-road/deluxe-1.webp" width="1347" height="802" alt="Deluxe room with a king bed, desk and armchairs by a tall window"><div><h3>Deluxe · room with a view</h3><p>Front-facing, looking out over the grounds and Islamabad. Space for an extra guest.</p></div></article>
-    <article class="room"><img loading="lazy" src="assets/park-road/king-1.webp" width="1347" height="802" alt="King room with a blue headboard, desk and wardrobe"><div><h3>King room</h3><p>For one or two guests. An extra mattress fits, but it is a snug fit.</p></div></article>
-    <article class="room"><img loading="lazy" src="assets/park-road/twin-2.webp" width="1347" height="530" alt="Twin room with two single beds"><div><h3>Twin room</h3><p>Two separate beds for friends or colleagues, with space for an extra guest.</p></div></article>
-    <article class="room"><img loading="lazy" src="assets/park-road/family-2.webp" width="1347" height="530" alt="Triple room with a double bed and a single bed"><div><h3>Family · triple room</h3><p>A double and a single bed for three, with space for more.</p></div></article>
-    <article class="room"><img loading="lazy" src="assets/park-road/suite-2.webp" width="665" height="795" alt="Connecting door between two rooms"><div><h3>Suite · connecting rooms</h3><p>Two rooms joined by a door, for families and groups who want to stay together.</p></div></article>
+    <article class="room"><img loading="lazy" src="assets/park-road/deluxe-1.webp" width="1347" height="802" alt="Deluxe room with a king bed, desk and armchairs by a tall window"><div><h3>Deluxe · room with a view</h3><p>One of three front rooms, looking out over the grounds and Islamabad. Up to 3 guests with a mattress.</p><a class="text-link" href="book.html?room=deluxe" data-event="book_open" data-placement="room">Choose this room →</a></div></article>
+    <article class="room"><img loading="lazy" src="assets/park-road/king-1.webp" width="1347" height="802" alt="King room with a blue headboard, desk and wardrobe"><div><h3>King room</h3><p>Our standard room, for one or two guests.</p><a class="text-link" href="book.html?room=king" data-event="book_open" data-placement="room">Choose this room →</a></div></article>
+    <article class="room"><img loading="lazy" src="assets/park-road/twin-2.webp" width="1347" height="530" alt="Twin room with two single beds"><div><h3>Twin room</h3><p>Two separate beds; a mattress can be added for a third guest.</p><a class="text-link" href="book.html?room=twin" data-event="book_open" data-placement="room">Choose this room →</a></div></article>
+    <article class="room"><img loading="lazy" src="assets/park-road/family-2.webp" width="1347" height="530" alt="Triple room with a double bed and a single bed"><div><h3>Family · triple room</h3><p>A double and a single bed for three, with room for a fourth on a mattress.</p><a class="text-link" href="book.html?room=triple" data-event="book_open" data-placement="room">Choose this room →</a></div></article>
+    <article class="room"><img loading="lazy" src="assets/park-road/suite-2.webp" width="665" height="795" alt="Connecting door between two rooms"><div><h3>Suite · connecting rooms</h3><p>Two rooms joined by a door, for families and groups who want to stay together.</p><a class="text-link" href="book.html?room=connecting" data-event="book_open" data-placement="room">Choose this room →</a></div></article>
   </div>
   <div class="rates">
     <p class="rate-line">Double room from <strong data-price="2">PKR 14,500</strong> <span>/ night for two</span></p>
+    <a class="button" href="book.html" data-event="book_open" data-placement="rates">Choose your room &amp; dates</a>
     <p class="fine">Breakfast and all taxes included. Children sharing existing bedding stay free. For other group sizes, <a class="text-link" href="https://wa.me/923028508850?text=Hello%20Embassy%20Lodge%2C%20I%20found%20your%20website%20and%20would%20like%20to%20ask%20about%20a%20stay." target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-placement="rates">ask reception ↗</a></p>
   </div>
 </section>
@@ -129,7 +133,7 @@
   </div>
   <ul class="amenities">
     <li>Lift to every floor</li><li>Ramps &amp; step-free access</li><li>UPS backup power</li><li>Private, gated parking</li>
-    <li>24-hour reception</li><li>Wi-Fi</li><li>Room service &amp; laundry</li><li>Swings for children</li>
+    <li>24-hour reception</li><li>Wi-Fi</li><li>Room service &amp; laundry</li><li>Swings for children</li><li>Masjid</li>
   </ul>
 </section>
 
@@ -148,7 +152,7 @@
       <h2>On Park Road, opposite the Chak Shahzad farms.</h2>
       <p class="lead">Next to Such TV and near Gerry’s visa centre. Open country around us, and the city a drive away.</p>
       <address>Park Road, opposite Chak Shahzad Farms<br>next to Such TV, Chattha Bakhtawar<br>Islamabad, Pakistan</address>
-      <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy+Lodge+Park+Road+Chattha+Bakhtawar+Islamabad" target="_blank" rel="noopener noreferrer" data-event="directions_click" data-placement="location">Open in Google Maps ↗</a>
+      <a class="text-link" href="https://maps.app.goo.gl/iPWMx278fa8dvpPB8" target="_blank" rel="noopener noreferrer" data-event="directions_click" data-placement="location">Open in Google Maps ↗</a>
     </div>
     <dl class="around">
       <div><dt>COMSATS University</dt><dd>One of the country’s major universities, along Park Road.</dd></div>
@@ -178,7 +182,7 @@
     <details><summary>Is the lodge accessible?</summary><p>Yes. There is a lift to every floor and ramps at the entrance, so you can reach your room without steps.</p></details>
     <details><summary>Is there parking?</summary><p>Yes. Private, gated parking on site, with plenty of space.</p></details>
     <details><summary>What are the payment and cancellation terms?</summary><p>An advance payment secures your booking. You can see your room before paying at check-in. We accept cash, card and bank transfer; any cancellation terms are confirmed when you book.</p></details>
-    <details><summary>Is this the same Embassy Lodge?</summary><p>Yes. Park Road is our original home, open since 1998, and we are back. Same team, same numbers. Our temporary premises in G-6/3 have closed.</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy+Lodge+Park+Road+Chattha+Bakhtawar+Islamabad" target="_blank" rel="noopener noreferrer" data-event="reviews_click" data-placement="faq">View our Google listing and reviews ↗</a></details>
+    <details><summary>Is this the same Embassy Lodge?</summary><p>Yes. Park Road is our original home, open since 1998, and we are back. Same team, same numbers. Our temporary premises in G-6/3 have closed.</p><a class="text-link" href="https://maps.app.goo.gl/iPWMx278fa8dvpPB8" target="_blank" rel="noopener noreferrer" data-event="reviews_click" data-placement="faq">View our Google listing and reviews ↗</a></details>
   </div>
 </section>
 
@@ -200,7 +204,7 @@
 
 <nav class="mobile-contact" aria-label="Contact">
   <a class="mc wa" href="https://wa.me/923028508850?text=Hello%20Embassy%20Lodge%2C%20I%20found%20your%20website%20and%20would%20like%20to%20ask%20about%20a%20stay." target="_blank" rel="noopener noreferrer" data-event="whatsapp_click" data-placement="mobile"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-  <a class="mc" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy+Lodge+Park+Road+Chattha+Bakhtawar+Islamabad" target="_blank" rel="noopener noreferrer" data-event="directions_click" data-placement="mobile"><svg><use href="#i-pin"/></svg>Maps</a>
+  <a class="mc" href="https://maps.app.goo.gl/iPWMx278fa8dvpPB8" target="_blank" rel="noopener noreferrer" data-event="directions_click" data-placement="mobile"><svg><use href="#i-pin"/></svg>Maps</a>
   <a class="mc" href="tel:+923028508850" data-event="call_click" data-placement="mobile"><svg><use href="#i-phone"/></svg>Call</a>
 </nav>
 
