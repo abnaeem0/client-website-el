@@ -32,7 +32,7 @@ Tracked custom events:
 - `reviews_click`: the Google listing is opened from the review explanation
 - `social_click`: Instagram is opened
 - `email_click`: the email link is clicked
-- `explore_click`: the Islamabad, Out & About city guide is opened (placement `top` = the card under the hero)
+- `explore_click`: the Islamabad, Out & About city guide is opened (placement `location` = the card in the location section)
 - `gallery_open`: a gallery image is opened
 
 To judge the directions experiment, compare `directions_open` and `directions_click` (placement `route`) with total visits.

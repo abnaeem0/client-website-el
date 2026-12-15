@@ -50,51 +50,6 @@
   <figure class="hero-image"><img src="assets/park-road/exterior-full.webp" width="1347" height="1910" alt="Embassy Lodge on Park Road: a five-storey sandstone building with arched windows and palm trees" fetchpriority="high"></figure>
 </section>
 
-<section class="wrap try" aria-label="Plan your visit">
-  <a class="try-card events" href="https://islamabad.embassylodge.com/" target="_blank" rel="noopener noreferrer" data-event="explore_click" data-placement="top">
-    <p class="eyebrow">OUR CITY GUIDE</p>
-    <h2>Islamabad, Out &amp; About</h2>
-    <p>What’s on in the city this week: events, markets and exhibitions, listed independently.</p>
-    <span class="try-go">See what’s on ↗</span>
-  </a>
-  <div class="try-card route" id="route-tool">
-    <p class="eyebrow">PLAN YOUR DAY</p>
-    <h2>How far is your destination?</h2>
-    <div class="route-fields">
-      <label for="destination">Going to</label>
-      <select id="destination">
-        <optgroup label="Nearby">
-          <option selected value="COMSATS University Islamabad Park Road">COMSATS University</option>
-          <option value="Lake View Park Islamabad">Lake View Park, Rawal Lake</option>
-          <option value="Bahria Enclave Islamabad">Bahria Enclave</option>
-          <option value="DHA Margalla Enclave Islamabad">Margalla Enclave (DHA)</option>
-          <option value="Park View City Islamabad">Park View City</option>
-        </optgroup>
-        <optgroup label="See the city">
-          <option value="Faisal Mosque Islamabad">Faisal Mosque</option>
-          <option value="Pakistan Monument Islamabad">Pakistan Monument</option>
-          <option value="Daman-e-Koh Islamabad">Daman-e-Koh viewpoint</option>
-          <option value="Saidpur Village Islamabad">Saidpur Village</option>
-          <option value="Centaurus Mall Islamabad">Centaurus Mall</option>
-        </optgroup>
-        <optgroup label="Work and travel">
-          <option value="Blue Area Islamabad">Blue Area</option>
-          <option value="Constitution Avenue Islamabad">Constitution Avenue</option>
-          <option value="Diplomatic Shuttle Service Third Avenue Quaid-e-Azam University Road G-5 Islamabad">Diplomatic Enclave shuttle</option>
-          <option value="Islamabad International Airport">Islamabad International Airport</option>
-          <option value="Saddar Rawalpindi">Rawalpindi Saddar</option>
-        </optgroup>
-        <option value="custom">Somewhere else…</option>
-      </select>
-      <div id="custom-destination-field" hidden><label for="custom-destination">Where would you like to go?</label><input id="custom-destination" type="text" placeholder="Place or address" maxlength="200"></div>
-      <div class="mode" role="radiogroup" aria-label="Travel by">
-        <label><input type="radio" name="travel" value="driving" checked> Car</label>
-        <label><input type="radio" name="travel" value="walking"> On foot</label>
-      </div>
-    </div>
-    <a id="route-link" class="button outline" href="#" target="_blank" rel="noopener noreferrer" data-event="directions_click" data-placement="route"><svg><use href="#i-pin"/></svg>Show route &amp; travel time ↗</a>
-  </div>
-</section>
 
 <section class="wrap section" id="rooms">
   <div class="section-heading"><div><p class="eyebrow">ROOMS &amp; RATES</p><h2>37 rooms, five ways to stay.</h2></div><p>Every room has its own bathroom, Wi-Fi, a TV and its own air conditioning. Tell us who is coming and we’ll suggest the right one.</p></div>
@@ -160,6 +115,47 @@
       <div><dt>Bahria Enclave</dt><dd>Its zoo and aviary make an easy outing with children.</dd></div>
       <div><dt>Rawal Lake</dt><dd>Lake View Park and the lakeside are a short drive away.</dd></div>
     </dl>
+  </div>
+  <div class="try loc-try">
+  <a class="try-card events" href="https://islamabad.embassylodge.com/" target="_blank" rel="noopener noreferrer" data-event="explore_click" data-placement="location">
+    <p class="eyebrow">OUR CITY GUIDE</p>
+    <h2>Islamabad, Out &amp; About</h2>
+    <p>What’s on in the city this week: events, markets and exhibitions, listed independently.</p>
+    <span class="try-go">See what’s on ↗</span>
+  </a>
+  <div class="try-card route" id="route-tool">
+    <p class="eyebrow">PLAN YOUR DAY</p>
+    <h2>How far is your destination?</h2>
+    <div class="route-fields">
+      <label for="destination">Going to</label>
+      <select id="destination">
+        <optgroup label="Nearby">
+          <option selected value="COMSATS University Islamabad Park Road">COMSATS University</option>
+          <option value="Lake View Park Islamabad">Lake View Park, Rawal Lake</option>
+          <option value="Bahria Enclave Islamabad">Bahria Enclave</option>
+          <option value="DHA Margalla Enclave Islamabad">Margalla Enclave (DHA)</option>
+          <option value="Park View City Islamabad">Park View City</option>
+        </optgroup>
+        <optgroup label="See the city">
+          <option value="Faisal Mosque Islamabad">Faisal Mosque</option>
+          <option value="Pakistan Monument Islamabad">Pakistan Monument</option>
+          <option value="Daman-e-Koh Islamabad">Daman-e-Koh viewpoint</option>
+          <option value="Saidpur Village Islamabad">Saidpur Village</option>
+          <option value="Centaurus Mall Islamabad">Centaurus Mall</option>
+        </optgroup>
+        <optgroup label="Work and travel">
+          <option value="Blue Area Islamabad">Blue Area</option>
+          <option value="Constitution Avenue Islamabad">Constitution Avenue</option>
+          <option value="Diplomatic Shuttle Service Third Avenue Quaid-e-Azam University Road G-5 Islamabad">Diplomatic Enclave shuttle</option>
+          <option value="Islamabad International Airport">Islamabad International Airport</option>
+          <option value="Saddar Rawalpindi">Rawalpindi Saddar</option>
+        </optgroup>
+        <option value="custom">Somewhere else…</option>
+      </select>
+      <div id="custom-destination-field" hidden><label for="custom-destination">Where would you like to go?</label><input id="custom-destination" type="text" placeholder="Place or address" maxlength="200"></div>
+    </div>
+    <a id="route-link" class="button outline" href="#" target="_blank" rel="noopener noreferrer" data-event="directions_click" data-placement="route"><svg><use href="#i-pin"/></svg>Show driving route &amp; time ↗</a>
+  </div>
   </div>
 </section>
 

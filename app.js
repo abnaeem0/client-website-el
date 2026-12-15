@@ -93,12 +93,11 @@ function advancePhoto(delta){currentPhoto=(currentPhoto+delta+photos.length)%pho
 $('prev-photo').addEventListener('click',()=>advancePhoto(-1));$('next-photo').addEventListener('click',()=>advancePhoto(1));
 $('lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')advancePhoto(-1);if(e.key==='ArrowRight')advancePhoto(1);});
 const ORIGIN='Embassy Lodge, Park Road, Chattha Bakhtawar, Islamabad, Pakistan';
-const travelMode=()=>document.querySelector('input[name="travel"]:checked').value;
-function updateRoute(){const url=new URL('https://www.google.com/maps/dir/');url.search=new URLSearchParams({api:'1',origin:ORIGIN,destination:$('destination').value==='custom'?$('custom-destination').value.trim():$('destination').value,travelmode:travelMode()});$('route-link').href=url.href;}
+// Driving only: most places are not within walking distance of Park Road.
+function updateRoute(){const url=new URL('https://www.google.com/maps/dir/');url.search=new URLSearchParams({api:'1',origin:ORIGIN,destination:$('destination').value==='custom'?$('custom-destination').value.trim():$('destination').value,travelmode:'driving'});$('route-link').href=url.href;}
 // Directions experiment: count destination choices, and route opens (directions_click, placement "route").
 $('destination').addEventListener('change',()=>{$('custom-destination-field').hidden=$('destination').value!=='custom';updateRoute();track('directions_open','route');});
 $('custom-destination').addEventListener('input',updateRoute);
-document.querySelectorAll('input[name="travel"]').forEach(r=>r.addEventListener('change',updateRoute));
 $('route-link').addEventListener('click',event=>{if($('destination').value==='custom'&&!$('custom-destination').value.trim()){event.preventDefault();$('custom-destination').focus();}});
 updateRoute();
 document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=pkr(perNight(Number(el.dataset.price)));});
