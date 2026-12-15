@@ -25,14 +25,14 @@ GA4 ID `G-K84HNTXJLX` is configured in `app.js`. It loads after a visitor allows
 Tracked custom events:
 - `whatsapp_click`: WhatsApp is opened (placements: `header`, `mobile`, `rates`, `footer`)
 - `call_click`: a phone link is clicked
-- `directions_open`: the folded "How far is your destination from us?" tool is opened
-- `places_open` / `events_open`: the folded "Popular places to visit" or "What’s on in Islamabad" list is opened
+- `directions_open`: a destination is chosen in the "How far is your destination?" tool (placement `route`)
+- `places_open`: the folded "Popular places to visit" list is opened
 - `directions_click`: a Maps link is clicked (`mobile` = Maps button in the bottom bar, `route` = Get directions from the tool)
 - `booking_platform_click`: Booking.com is opened
 - `reviews_click`: the Google listing is opened from the review explanation
 - `social_click`: Instagram is opened
 - `email_click`: the email link is clicked
-- `explore_click`: the city guide is opened
+- `explore_click`: the Islamabad, Out & About city guide is opened (placement `top` = the card under the hero)
 - `gallery_open`: a gallery image is opened
 
 To judge the directions experiment, compare `directions_open` and `directions_click` (placement `route`) with total visits.
@@ -56,7 +56,8 @@ Campaign URL example: append `?utm_source=google&utm_medium=cpc&utm_campaign=f6_
 - Calculator rates, WhatsApp number, gallery and Analytics ID: `app.js`.
 - Colours, spacing, responsive layout: `styles.css`.
 - Privacy wording: `privacy.html`.
-- Photographs: `assets/g6/` (26 optimised WebP images of the G-6/3 property). Photos of the previous premises (House 22, Street 4, F-6/3) are kept in `assets/house-22-f6-3/` for the record and are not used on the site.
+- Photographs: `assets/park-road/` (18 WebP images of the Park Road property, taken from the Embassy Lodge profile PDF until new photos are supplied). Earlier premises are kept for the record and not used on the site: `assets/g6/` (House 90-A, G-6/3) and `assets/house-22-f6-3/` (House 22, Street 4, F-6/3).
+- `history/g6-site/`: a copy of the G-6/3 website (HTML, CSS, JS) as it was before the move back to Park Road.
 
 Prices are set by the values at the `// PRICES` comment in `app.js` (base rate, extra guest, tax, rounding). The page fills every displayed price from them; the figures typed in `index.html` are fallbacks for visitors without JavaScript, so update those too. One guest is 10,500 × 1.2075 (15% GST, then 5% bed tax) rounded to the nearest 100 = PKR 12,700; each additional guest is 1,500 × 1.2075 rounded = PKR 1,800; multiplied by nights. The price guide asks only for guests, nights and a room preference; five or more guests, more than a week, or interconnected rooms show “Ask for a quote”. No discounts are published: the site rate is the ceiling and reception quotes better rates in the WhatsApp chat.
 
@@ -74,7 +75,3 @@ Prices are set by the values at the `// PRICES` comment in `app.js` (base rate, 
 ## Validation
 
 JavaScript syntax checked; local asset and anchor references checked. Desktop browser preview used to verify price updates (two nights, two adults, two mattresses = PKR 31,050) and expanding to 20 photos. CSS includes mobile breakpoints, accessible focus styles and reduced-motion support. Test the final hosted page on your own phone before starting the ad campaign.
-
-## Temporary closure notice
-
-While closed, a notice covers the site (`<div id="closure">` near the end of `index.html`), fading the page behind it and blocking clicks. The analytics consent box is hidden while it shows. To reopen, delete that block; the styles (end of `styles.css`) and the small script (end of `app.js`) do nothing without it and can be left or removed. Update the address, photos and prices for the new location at the same time.

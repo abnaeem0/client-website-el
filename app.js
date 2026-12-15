@@ -49,57 +49,54 @@ document.addEventListener('click',event=>{
 });
 $('year').textContent=new Date().getFullYear();
 const photos = [
- ['lobby-staircase','Lobby','Lobby and spiral staircase'],
- ['double-room-blue-wall','Double room','Double room with desk and seating'],
- ['suite-interconnected','Interconnected rooms','Interconnected rooms'],
- ['entrance-guard','Entrance','Staffed entrance to the property'],
- ['family-room-wide','Larger room','Larger room with two beds, desk and seating'],
- ['atrium-skylight','Skylight','Looking up through the atrium skylight'],
- ['upper-landing','Upper landing','Upper-floor landing and staircase'],
- ['exterior-dusk','Evening','The lodge from across the road at dusk'],
- ['exterior-front-gate','Front of the lodge','The front of the lodge at House 90-A'],
- ['double-room-terrazzo-bed','Double room','Double room with seating'],
- ['twin-room-window','Twin room','Two beds beside a large window'],
- ['family-room-twin-beds','Larger room','Larger room with two double beds'],
- ['dining-hall','Dining hall','Dining hall'],
- ['meeting-table','Meeting hall','Meeting table set for a session'],
- ['double-room-wardrobe','Double room','Double room with wardrobe and seating'],
- ['twin-room-towel-swans','Twin room','Twin room made up for arrival'],
- ['breakfast-parathas','Breakfast','Fresh parathas at breakfast'],
- ['double-room-balcony-door','Double room','Double room with a balcony door'],
- ['corridor','Corridor','Ground-floor corridor'],
- ['double-room-wood-doors','Double room','Double room with wooden doors'],
- ['meeting-table-white-setup','Meeting hall','Meeting table with refreshments counter'],
- ['double-room-terrazzo','Double room','Double room with en-suite bathroom door'],
- ['twin-room-mirror','Twin room','Twin room reflected in a mirror'],
- ['exterior-balcony','Balcony side','The balcony side of the house'],
- ['double-room-terrazzo-desk','Desk and wardrobe','Desk, TV and wardrobe in a double room'],
- ['meeting-table-detail','Meeting detail','Place setting at the meeting table']
+ ["exterior-full", "Front of the lodge", "The sandstone front of Embassy Lodge on Park Road"],
+ ["deluxe-1", "Deluxe room", "Deluxe room with a king bed and a tall window"],
+ ["reception", "Reception", "Reception desk"],
+ ["family-2", "Family room", "Triple room with a double and a single bed"],
+ ["hall-1", "Hall", "The open hall"],
+ ["twin-2", "Twin room", "Twin room with two single beds"],
+ ["dining", "Dining", "Dining area"],
+ ["king-1", "King room", "King room with a blue headboard"],
+ ["suite-1", "Connecting rooms", "Twin beds in a connecting room"],
+ ["hall-2", "Hall", "Hall laid for a function"],
+ ["deluxe-2", "Deluxe room", "Seating by the window in a deluxe room"],
+ ["corridor", "Corridor", "Guest-room corridor"],
+ ["family-3", "Family room", "Seating, desk and wardrobe in a family room"],
+ ["lift-stairs", "Lift", "Lift beside the staircase"],
+ ["king-2", "King room", "Desk and seating in a king room"],
+ ["suite-2", "Connecting rooms", "The door between connecting rooms"],
+ ["twin-3", "Twin room", "Seating and desk in a twin room"],
+ ["hall-3", "Hall", "Gold chairs and a marble table"]
 ];
 let expanded=false,currentPhoto=0;
 function renderGallery(){
  $('photo-grid').replaceChildren();
- photos.slice(0,expanded?photos.length:8).forEach((photo,index)=>{
+ photos.slice(0,expanded?photos.length:(matchMedia('(max-width:700px)').matches?6:8)).forEach((photo,index)=>{
   const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Open photo: '+photo[1]);
-  const img=document.createElement('img');img.src=`assets/g6/${photo[0]}.webp`;img.alt=photo[2];img.loading='lazy';img.width=400;img.height=300;
-  const plus=document.createElement('span');plus.textContent='↗';plus.setAttribute('aria-hidden','true');button.append(img,plus);
+  const img=document.createElement('img');img.src=`assets/park-road/${photo[0]}.webp`;img.alt=photo[2];img.loading='lazy';img.width=400;img.height=300;
+  button.append(img);
   button.addEventListener('click',()=>{currentPhoto=index;showPhoto();$('lightbox').showModal();track('gallery_open','gallery');});
   $('photo-grid').append(button);
  });
- $('more-photos').textContent=expanded?'Show fewer photos −':`View all ${photos.length} photos +`;
+ $('more-photos').textContent=expanded?'Show fewer photos −':`View all ${photos.length} photos ＋`;
  $('more-photos').setAttribute('aria-expanded',String(expanded));
 }
-function showPhoto(){const p=photos[currentPhoto];$('lightbox-image').src=`assets/g6/${p[0]}.webp`;$('lightbox-image').alt=p[2];$('photo-caption').textContent=p[2];$('photo-count').textContent=`${currentPhoto+1} / ${photos.length}`;}
+function showPhoto(){const p=photos[currentPhoto];$('lightbox-image').src=`assets/park-road/${p[0]}.webp`;$('lightbox-image').alt=p[2];$('photo-caption').textContent=p[2];$('photo-count').textContent=`${currentPhoto+1} / ${photos.length}`;}
 renderGallery();
 $('more-photos').addEventListener('click',()=>{expanded=!expanded;renderGallery();});
 $('close-lightbox').addEventListener('click',()=>$('lightbox').close());
 function advancePhoto(delta){currentPhoto=(currentPhoto+delta+photos.length)%photos.length;showPhoto();}
 $('prev-photo').addEventListener('click',()=>advancePhoto(-1));$('next-photo').addEventListener('click',()=>advancePhoto(1));
 $('lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')advancePhoto(-1);if(e.key==='ArrowRight')advancePhoto(1);});
-function updateRoute(){const url=new URL('https://www.google.com/maps/dir/');url.search=new URLSearchParams({api:'1',origin:'Embassy Lodge, House 90-A, Luqman Hakeem Road, G-6/3, Islamabad, Pakistan',destination:$('destination').value==='custom'?$('custom-destination').value.trim():$('destination').value,travelmode:$('travel').value});$('route-link').href=url.href;}
-$('destination').addEventListener('change',()=>{$('custom-destination-field').hidden=$('destination').value!=='custom';updateRoute();});
+const ORIGIN='Embassy Lodge, Park Road, Chattha Bakhtawar, Islamabad, Pakistan';
+const travelMode=()=>document.querySelector('input[name="travel"]:checked').value;
+function updateRoute(){const url=new URL('https://www.google.com/maps/dir/');url.search=new URLSearchParams({api:'1',origin:ORIGIN,destination:$('destination').value==='custom'?$('custom-destination').value.trim():$('destination').value,travelmode:travelMode()});$('route-link').href=url.href;}
+// Directions experiment: count destination choices, and route opens (directions_click, placement "route").
+$('destination').addEventListener('change',()=>{$('custom-destination-field').hidden=$('destination').value!=='custom';updateRoute();track('directions_open','route');});
 $('custom-destination').addEventListener('input',updateRoute);
-$('route-link').addEventListener('click',event=>{if($('destination').value==='custom'&&!$('custom-destination').value.trim()){event.preventDefault();$('custom-destination').focus();}});$('travel').addEventListener('change',updateRoute);updateRoute();
+document.querySelectorAll('input[name="travel"]').forEach(r=>r.addEventListener('change',updateRoute));
+$('route-link').addEventListener('click',event=>{if($('destination').value==='custom'&&!$('custom-destination').value.trim()){event.preventDefault();$('custom-destination').focus();}});
+updateRoute();
 // PRICES: change these values to update every price shown on the site.
 const BASE_RATE=10500;      // one guest, per night, before tax
 const EXTRA_GUEST=1500;     // each additional paying guest, before tax
@@ -109,9 +106,5 @@ const withTax=amount=>Math.round(amount*TAX/ROUND_TO)*ROUND_TO;
 const pkr=amount=>'PKR '+amount.toLocaleString('en-PK');
 const perNight=guests=>withTax(BASE_RATE)+withTax(EXTRA_GUEST)*(guests-1);
 document.querySelectorAll('[data-price]').forEach(el=>{el.textContent=pkr(perNight(Number(el.dataset.price)));});
-// Directions experiment: count how often the folded directions tool is opened.
-$('route-tool').addEventListener('toggle',()=>{if($('route-tool').open)track('directions_open','location');});
 // Things to do: count how often each folded list is opened.
-[['fold-places','places_open'],['fold-events','events_open']].forEach(([id,name])=>$(id).addEventListener('toggle',()=>{if($(id).open)track(name,'things');}));
-// Temporary closure notice: keep keyboard and screen-reader focus inside it while it is present.
-if($('closure')){document.querySelectorAll('body > header, body > main, body > footer, .mobile-contact').forEach(el=>{el.inert=true;});}
+[['fold-places','places_open']].forEach(([id,name])=>$(id).addEventListener('toggle',()=>{if($(id).open)track(name,'things');}));
