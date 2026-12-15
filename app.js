@@ -48,6 +48,10 @@ document.addEventListener('click',event=>{
  if(link) track(link.dataset.event,link.dataset.placement);
 });
 $('year').textContent=new Date().getFullYear();
+// Urdu page (ur.html): the few words written by this script, and photo captions.
+const UR=document.documentElement.lang==='ur';
+const UR_CAPTIONS={'exterior-full':'لاج کا سامنے کا منظر','deluxe-1':'ڈیلکس کمرہ','deluxe-2':'ڈیلکس کمرہ','reception':'استقبالیہ','family-2':'فیملی کمرہ','family-3':'فیملی کمرہ','hall-1':'ہال','hall-2':'ہال','hall-3':'ہال','twin-2':'ٹوئن کمرہ','twin-3':'ٹوئن کمرہ','dining':'ڈائننگ','king-1':'کنگ روم','king-2':'کنگ روم','suite-1':'منسلک کمرے','suite-2':'منسلک کمرے','corridor':'راہداری','lift-stairs':'لفٹ'};
+const caption=p=>UR?(UR_CAPTIONS[p[0]]||p[1]):p[2];
 const photos = [
  ["exterior-full", "Front of the lodge", "The sandstone front of Embassy Lodge on Park Road"],
  ["deluxe-1", "Deluxe room", "Deluxe room with a king bed and a tall window"],
@@ -72,16 +76,16 @@ let expanded=false,currentPhoto=0;
 function renderGallery(){
  $('photo-grid').replaceChildren();
  photos.slice(0,expanded?photos.length:(matchMedia('(max-width:700px)').matches?6:8)).forEach((photo,index)=>{
-  const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Open photo: '+photo[1]);
-  const img=document.createElement('img');img.src=`assets/park-road/${photo[0]}.webp`;img.alt=photo[2];img.loading='lazy';img.width=400;img.height=300;
+  const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',(UR?'تصویر کھولیں: ':'Open photo: ')+caption(photo));
+  const img=document.createElement('img');img.src=`assets/park-road/${photo[0]}.webp`;img.alt=caption(photo);img.loading='lazy';img.width=400;img.height=300;
   button.append(img);
   button.addEventListener('click',()=>{currentPhoto=index;showPhoto();$('lightbox').showModal();track('gallery_open','gallery');});
   $('photo-grid').append(button);
  });
- $('more-photos').textContent=expanded?'Show fewer photos −':`View all ${photos.length} photos ＋`;
+ $('more-photos').textContent=UR?(expanded?'کم تصاویر دکھائیں −':`تمام ${photos.length} تصاویر دیکھیں ＋`):(expanded?'Show fewer photos −':`View all ${photos.length} photos ＋`);
  $('more-photos').setAttribute('aria-expanded',String(expanded));
 }
-function showPhoto(){const p=photos[currentPhoto];$('lightbox-image').src=`assets/park-road/${p[0]}.webp`;$('lightbox-image').alt=p[2];$('photo-caption').textContent=p[2];$('photo-count').textContent=`${currentPhoto+1} / ${photos.length}`;}
+function showPhoto(){const p=photos[currentPhoto];$('lightbox-image').src=`assets/park-road/${p[0]}.webp`;$('lightbox-image').alt=caption(p);$('photo-caption').textContent=caption(p);$('photo-count').textContent=`${currentPhoto+1} / ${photos.length}`;}
 renderGallery();
 $('more-photos').addEventListener('click',()=>{expanded=!expanded;renderGallery();});
 $('close-lightbox').addEventListener('click',()=>$('lightbox').close());

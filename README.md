@@ -85,3 +85,7 @@ Prices are set by the values at the `// PRICES` comment in `prices.js` (base rat
 ## Validation
 
 JavaScript syntax checked; local asset and anchor references checked. Desktop browser preview used to verify price updates (two nights, two adults, two mattresses = PKR 31,050) and expanding to 20 photos. CSS includes mobile breakpoints, accessible focus styles and reduced-motion support. Test the final hosted page on your own phone before starting the ad campaign.
+
+## Urdu draft (`ur.html`)
+
+An Urdu version of the home page for review, right-to-left in Noto Nastaliq Urdu (Google Fonts). It is **not linked** from the English site and carries `noindex` until it is approved. Prices, phone numbers and dates use English digits. Shared styles are in the "Urdu page" block of `styles.css`; the few words written by `app.js` (gallery button, photo captions) switch to Urdu when `<html lang="ur">`. The booking page and privacy page are still English only. To launch: remove the `noindex` meta tag and add an "اردو" link to the header of `index.html`.
